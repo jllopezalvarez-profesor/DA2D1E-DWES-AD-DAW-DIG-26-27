@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Predición del tiempo</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<h1>Predicción del tiempo</h1>
+<table>
+    <caption>
+        Predicción los próximos 7 días
+    </caption>
+    <thead>
+    <tr>
+        <th scope="col" th:each="item:${forecast}" th:text="${item.date}">Fecha del día n</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td th:each="item:${forecast}" th:object="${item}">
+            <ul>
+                <li>Prob. prec: <span th:text="*{getRainProbability()}"></span></li>
+                <li th:text="${'Max: '+ item.getMaxTemp()}">Aquí la temp. máxima</li>
+                <li>Min: <span th:text="*{getMinTemp()}" th:remove="tag" >Temp. mínima</span></li>
+                <li class="low-uv" th:class="${(item.uvLevel < 2)? 'low-uv' : ((item.uvLevel > 1 and item.uvLevel < 4) ? 'mid-uv' : 'high-uv')}" >Nivel UV: <th:block th:text="*{uvLevel}" ></th:block> </li>
+
+                <li th:if="*{getRainProbability() < 25}"><img src="https://www.aemet.es/imagenes/png/estado_cielo/11_g.png" alt="P < 25"></li>
+                <li th:if="*{getRainProbability() >= 25 and getRainProbability() < 50}"><img src="https://www.aemet.es/imagenes/png/estado_cielo/12_g.png" alt="25 <= P < 50"></li>
+                <li th:if="*{getRainProbability() >= 50 and getRainProbability() < 75}"><img src="https://www.aemet.es/imagenes/png/estado_cielo/14_g.png" alt="50 <= P < 75"></li>
+                <li th:if="*{getRainProbability() >= 75}"><img src="https://www.aemet.es/imagenes/png/estado_cielo/25_g.png" alt="P >= 75"></li>
+
+
+
+
+
+            </ul>
+
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
