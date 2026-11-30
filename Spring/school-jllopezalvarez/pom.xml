@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>es.dwes.jllopezalvarez.school</groupId>
+    <artifactId>school-jllopezalvarez</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!--
+    Indica que el padre no genera un .jar. Solo organiza a los hijos.
+    -->
+    <packaging>pom</packaging>
+    <modules>
+        <module>school-jllopezalvarez-common</module>
+    </modules>
+
+    <!--
+    Define propiedades que se pueden utilizar en este y en los proyectos
+    "hijos". La idea es centralizar en este punto valores que se repiten
+    en el resto de POM, como la versión de Spring Boot, o la versión de
+    Java en la que se quiere trabajar.
+    -->
+    <properties>
+        <!-- "release" sustituye a "source" y "target" -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Última versión estable. Mirar start.spring.io -->
+        <spring-boot.version>4.2.0</spring-boot.version>
+    </properties>
+
+    <!--
+    El BOM (Bill Of Materials) de spring (spring-boot-dependencies)
+    indica las versiones de cientos de librerías de Spring compatibles
+    entre sí. Al importarlo con <scope>import</scope>, los módulos
+    pueden declarar dependencias de Spring sin versión, y todas usarán
+    la versión correcta. Solo con cambiar valores en el POM del padre
+    Se usarán las versiones adecuadas.
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!--
+    Los plugins de Maven ejecutan tareas concretas (compilar, empaquetar,
+    tests, documentación, etc.) durante el ciclo de vida del proyecto, y se
+    declaran en el pom.xml, en la sección <build>.
+    El plugin de Spring Boot empaqueta la aplicación en un .jar ejecutable
+    que incluye todas sus dependencias, y permite arrancarla con mvn spring-
+    boot:run. En pluginManagment se fija la versión del plugin para los
+    módulos ejecutables (web y api). Así los hijos lo pueden declarar sin
+    versión, que queda fija en un único lugar.
+    El plugin de compilación de Maven se configura de forma que procese
+    anotaciones de utilidades como Lombok.
+    -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <parameters>true</parameters>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+
+
+</project>

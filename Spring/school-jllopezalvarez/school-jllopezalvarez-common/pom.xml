@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>es.dwes.jllopezalvarez.school</groupId>
+        <artifactId>school-jllopezalvarez</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>school-jllopezalvarez-common</artifactId>
+
+    <!--
+    Indica que el módulo genera un .jar. Una biblioteca de clases
+    que otros módulos usarán como dependencia.
+    -->
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <!--
+        Dependencia básica de Spring. No añade aplicación Spring, solo lo
+        básico para poder crear clases e interfaces que luego se puedan
+        usar en otros proyectos con aplicación.
+        -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+        </dependency>
+        <!--
+        Utilidad para genera código de getters y setters, y otros
+        miembros de las clases, automáticamente. El scope "provided"
+        hace que no se incluya en el jar. Simplemente se usa durante
+        compilación.
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+
+</project>
