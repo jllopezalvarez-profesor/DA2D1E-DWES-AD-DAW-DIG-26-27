@@ -14,6 +14,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>school-jllopezalvarez-common</module>
+        <module>school-jllopezalvarez-web</module>
     </modules>
 
     <!--
