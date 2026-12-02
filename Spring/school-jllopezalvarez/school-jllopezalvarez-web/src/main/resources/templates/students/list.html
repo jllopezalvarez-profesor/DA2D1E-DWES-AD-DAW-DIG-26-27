@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de estudiantes</title>
+</head>
+<body>
+<h1>Listado de estudiantes</h1>
+
+<p th:if="${students.isEmpty()}">No se han encontrado estudiantes</p>
+<ul th:unless="${students.isEmpty()}">
+    <li th:each="student:${students}">
+        <span th:text="${student.firstName}"></span>
+        <span th:text="${student.lastName}"></span>
+    </li>
+</ul>
+
+
+</body>
+</html>
