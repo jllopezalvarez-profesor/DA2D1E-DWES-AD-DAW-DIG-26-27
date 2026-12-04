@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de estudiante</title>
+</head>
+<body>
+<h1>Detalle de estudiante</h1>
+
+<p th:unless="${student}">No se han encontrado el estudiante</p>
+<ul th:if="${student}">
+    <li>Nombre: <span th:text="${student.firstName}"></span></li>
+    <li>Apellidos: <span th:text="${student.lastName}"></span></li>
+</ul>
+
+
+<p th:if="${controllerMethod}" th:text="${controllerMethod}" ></p>
+
+</body>
+</html>

@@ -18,7 +18,7 @@ public class StudentRepositoryImpl implements StudentRepository {
 
     @Override
     public Student save(Student student) {
-        if (student.getStudentId() == null){
+        if (student.getStudentId() == null) {
             student.setStudentId(this.getNextStudentId());
         }
         data.put(student.getStudentId(), student);
@@ -46,9 +46,9 @@ public class StudentRepositoryImpl implements StudentRepository {
 
     private Long getNextStudentId() {
         OptionalLong maxStudentId = data.values().stream().mapToLong(Student::getStudentId).max();
-        if (maxStudentId.isEmpty()){
+        if (maxStudentId.isEmpty()) {
             return 1L;
         }
-        return maxStudentId.orElseThrow();
+        return maxStudentId.orElseThrow() + 1;
     }
 }
