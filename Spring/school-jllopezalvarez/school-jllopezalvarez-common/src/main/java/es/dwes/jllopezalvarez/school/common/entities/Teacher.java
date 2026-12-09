@@ -7,8 +7,13 @@ import lombok.Setter;
 @Getter
 @Setter
 @Builder
-public class Teacher {
+public class Teacher implements Entity<String> {
     private String teacherId;
     private String firstName;
     private String lastName;
+
+    @Override
+    public String getId() {
+        return this.teacherId;
+    }
 }

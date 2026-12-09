@@ -34,7 +34,7 @@ public class InitStudentsCommandLineRunner implements CommandLineRunner {
 
     private Student createRandomStudent() {
         return Student.builder()
-                // .studentId() // Como es nuevo quiero que sea null
+                .studentId((long) faker.number().numberBetween(1,1000)) // Al cambiar a genéricos asignamos aquí un id random
                 .documentId(faker.idNumber().valid())
                 .firstName(faker.name().firstName())
                 .lastName(faker.name().lastName())
